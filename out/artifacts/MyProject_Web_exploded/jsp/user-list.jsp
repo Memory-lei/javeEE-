@@ -27,14 +27,6 @@
 <body>
 
 <div class="container">
-    <!-- 侧边栏 -->
-    <div class="sidebar">
-        <h2>功能菜单</h2>
-        <a href="<c:url value='/UserListServlet'/>">用户管理</a>
-        <a href="#">角色管理</a>
-        <a href="#">权限管理</a>
-        <a href="#">系统设置</a>
-    </div>
 
     <!-- 主内容区 -->
     <div class="content">
