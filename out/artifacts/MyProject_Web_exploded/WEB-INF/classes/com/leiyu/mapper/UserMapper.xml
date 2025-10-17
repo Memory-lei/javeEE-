@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 保持原有namespace不变，与LoginDao中调用的statement ID匹配 -->
+<mapper namespace="com.leiyu.mapper.UserMapper">
+    <!-- 原有登录校验SQL（不变） -->
+    <select id="logincheck" resultType="com.leiyu.po.User">
+        SELECT * FROM user WHERE username = #{username} AND password = #{password}
+    </select>
+
+    <!-- 1. 新增用户SQL（对应LoginDao.insertUser） -->
+    <insert id="insertUser" parameterType="com.leiyu.po.User">
+        INSERT INTO user (username, password)
+        VALUES (#{username}, #{password})
+        <!-- 若User类有其他字段（如realName、phone），补充字段和值即可 -->
+    </insert>
+
+    <!-- 2. 删除用户SQL（对应LoginDao.deleteUserById） -->
+    <delete id="deleteUserById" parameterType="java.lang.Integer">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
+
+    <!-- 3. 更新用户SQL（对应LoginDao.updateUser） -->
+    <update id="updateUser" parameterType="com.leiyu.po.User">
+        UPDATE user
+        SET password = #{password}
+        <!-- 若有其他字段，补充更新语句，如：realName = #{realName} -->
+        WHERE id = #{id}
+    </update>
+
+    <!-- 4. 根据ID查询用户SQL（对应LoginDao.selectUserById） -->
+    <select id="selectUserById" parameterType="java.lang.Integer" resultType="com.leiyu.po.User">
+        SELECT * FROM user WHERE id = #{id}
+    </select>
+
+    <!-- 5. 根据用户名查询用户SQL（对应LoginDao.selectUserByUsername） -->
+    <select id="selectUserByUsername" parameterType="java.lang.String" resultType="com.leiyu.po.User">
+        SELECT * FROM user WHERE username = #{username}
+    </select>
+
+    <!-- 6. 分页查询用户列表SQL（对应LoginDao.selectUserList） -->
+    <select id="selectUserList" resultType="com.leiyu.po.User">
+        SELECT * FROM user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND username LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{start}, #{pageSize}
+    </select>
+
+    <!-- 7. 查询用户总数SQL（对应LoginDao.selectUserCount） -->
+    <select id="selectUserCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND username LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>
